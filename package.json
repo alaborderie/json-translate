@@ -15,7 +15,7 @@
     "express-http-to-https": "^1.1.4",
     "helmet": "^3.15.0",
     "http-errors": "~1.6.2",
-    "morgan": "~1.9.0",
+    "morgan": "~1.12.1",
     "pug": "^3.0.3",
     "request": "^2.88.0",
     "request-promise": "^4.2.2"

@@ -13,7 +13,7 @@
     "debug": "~2.6.9",
     "express": "^4.22.3",
     "express-http-to-https": "^1.1.4",
-    "helmet": "^3.15.0",
+    "helmet": "^3.23.3",
     "http-errors": "~1.6.2",
     "morgan": "~1.9.0",
     "pug": "^3.0.3",

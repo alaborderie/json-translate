@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "start": "NODE_ENV=prod node ./bin/www",
-    "serve": "nodemon ./bin/www"
+    "serve": "nodemon ./bin/www",
+    "test": "node --test"
   },
   "dependencies": {
     "compression": "^1.8.2",

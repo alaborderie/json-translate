@@ -40,18 +40,26 @@ const Translator = require('../utils/translator.js');
  * @author Antoine Laborderie
  */
 router.post('/api/v1', async function (req, res, next) {
-    try {
-        const json = req.body.json;
-        const sourceLang = req.body.sourceLang;
-        const exportLangs = req.body.exportLangs;
-        const apiKey = req.body.apiKey;
+    const { json, sourceLang, exportLangs, apiKey } = req.body;
 
-        let translator = new Translator(sourceLang, exportLangs, apiKey);
+    if (json === null || typeof json !== 'object' || !Array.isArray(exportLangs)) {
+        return res.status(400).json({
+            code: 400,
+            message: 'json must be an object and exportLangs an array of language codes'
+        });
+    }
+
+    try {
+        const translator = new Translator(sourceLang, exportLangs, apiKey);
         const result = await translator.translateJson(json);
 
         res.send(result);
     } catch (e) {
-        res.status(e.error.error.code).json(e.error.error);
+        const googleError = e && e.error && e.error.error;
+        if (googleError && googleError.code) {
+            return res.status(googleError.code).json(googleError);
+        }
+        next(e);
     }
 });
 

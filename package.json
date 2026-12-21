@@ -9,16 +9,16 @@
   },
   "dependencies": {
     "compression": "^1.8.2",
-    "cookie-parser": "~1.4.3",
+    "cookie-parser": "~1.4.7",
     "cors": "^2.8.5",
     "debug": "~2.6.9",
     "express": "^4.22.3",
     "express-http-to-https": "^1.1.4",
-    "helmet": "^3.15.0",
+    "helmet": "^3.23.3",
     "http-errors": "~1.6.2",
-    "morgan": "~1.9.0",
+    "morgan": "~1.12.1",
     "pug": "^3.0.3",
-    "request": "^2.88.0",
+    "request": "^2.88.2",
     "request-promise": "^4.2.2"
   },
   "overrides": {

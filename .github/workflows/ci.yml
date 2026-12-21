@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test --if-present
+      - name: Boot smoke test
+        run: |
+          PORT=3000 node ./bin/www &
+          curl --silent --show-error --fail --retry 10 --retry-delay 1 --retry-all-errors \
+            -H 'Host: localhost:3000' -o /dev/null http://127.0.0.1:3000/
+          kill -0 $! || { echo "server exited after boot"; exit 1; }
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
